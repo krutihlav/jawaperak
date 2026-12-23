@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import OdkazRenovace from '../../../components/OdkazRenovace.astro';
 import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro';
 import MuseumHero from '../../../components/MuseumHero.astro';
 ---
@@ -355,14 +356,6 @@ import MuseumHero from '../../../components/MuseumHero.astro';
               typu 18 začíná znovu.
             </p>
           </div>
-
-          <div class="box box--dilna">
-            <span class="lb">Z dílny</span>
-            <p>
-              <i>Doplnit zkušenost s klikovkami typu 12 — jestli se dají díly
-              sehnat, co se dá vyrobit a co se v praxi řeší náhradou z typu 18.</i>
-            </p>
-          </div>
         </section>
 
         <section class="sec" id="koupe">
@@ -403,6 +396,8 @@ import MuseumHero from '../../../components/MuseumHero.astro';
           </div>
           <a href="/sluzby/prohlidka-pred-koupi/">Prohlídka před koupí</a>
         </div>
+
+        <OdkazRenovace />
 
         <footer class="src">
           <h2>Zdroje</h2>

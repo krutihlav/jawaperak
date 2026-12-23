@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import OdkazRenovace from '../../../components/OdkazRenovace.astro';
 import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro';
 ---
 
@@ -147,15 +148,6 @@ import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro
             a sám o sobě nedokazuje nic. Řada dochovaných strojů ho navíc nemá vůbec:
             po renovaci, po výměně předního rámu, nebo prostě proto, že odpadl.
           </p>
-
-          <div class="box box--dilna">
-            <span class="lb">Z dílny</span>
-            <p>
-              <i>Doplnit konkrétní případy z praxe: zalakovaná ražba, která neprošla
-              technickou, a stroj, u kterého čísla nesedla s velkým technickým
-              průkazem.</i>
-            </p>
-          </div>
 
           <div class="rel">
             <span class="t">Souvisí</span>
@@ -364,14 +356,6 @@ import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro
               přeražba vypadá.
             </p>
           </div>
-
-          <div class="box box--dilna">
-            <span class="lb">Z dílny</span>
-            <p>
-              <i>Doplnit vlastní zkušenost s přeraženými čísly: jak poznat
-              přebroušené místo, co dělá kyselina, jak se chová lak přes ražbu.</i>
-            </p>
-          </div>
         </section>
 
         <!-- ================= 06 ================= -->
@@ -412,6 +396,8 @@ import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro
           </div>
           <a href="/sluzby/prohlidka-pred-koupi/">Prohlídka před koupí</a>
         </div>
+
+        <OdkazRenovace />
 
         <!-- ================= zdroje ================= -->
         <footer class="src">

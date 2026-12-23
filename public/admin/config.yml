@@ -303,7 +303,6 @@ collections:
           - { label: "Prohlídka před koupí — úvod", name: prohlidkaText, widget: text }
           - { label: "Prohlídka — popisek varování", name: prohlidkaWarnLabel, widget: string }
           - { label: "Prohlídka — text varování", name: prohlidkaWarnText, widget: text }
-          - { label: "Prohlídka — text k doplnění (cena/rozsah)", name: prohlidkaDoplnit, widget: text }
           - { label: "Patina — odstavec 1", name: filozofieText1, widget: text }
           - { label: "Patina — odstavec 2", name: filozofieText2, widget: text }
           - label: "Poznámka k cenám (patička)"

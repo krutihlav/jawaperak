@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import OdkazRenovace from '../../../components/OdkazRenovace.astro';
 import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro';
 ---
 
@@ -313,15 +314,6 @@ import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro
               průkazu jsou naopak cenný doklad, který stojí za zachování.
             </p>
           </div>
-
-          <div class="box box--dilna">
-            <span class="lb">Z dílny</span>
-            <p>
-              <i>Doplnit vlastní zkušenosti: jak se dnes shánějí díly na Velorex,
-              co obvykle znamená „zrenovovaný vozík“ z inzerátu a na co si dát
-              pozor u rámu vozíku a jeho úchytů.</i>
-            </p>
-          </div>
         </section>
 
         <div class="cta">
@@ -331,6 +323,8 @@ import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro
           </div>
           <a href="/sluzby/prohlidka-pred-koupi/">Prohlídka před koupí</a>
         </div>
+
+        <OdkazRenovace />
 
         <footer class="src">
           <h2>Zdroje</h2>

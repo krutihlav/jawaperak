@@ -2,6 +2,7 @@
 export const prerender = false;
 
 import Layout from '../../../layouts/Layout.astro';
+import OdkazRenovace from '../../../components/OdkazRenovace.astro';
 import RejstrikEncyklopedie from '../../../components/RejstrikEncyklopedie.astro';
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
@@ -235,6 +236,8 @@ const pocetDilu = new Set(zmeny.map((z) => z.dil)).size;
           </div>
           <a href="/sluzby/prohlidka-pred-koupi/">Prohlídka před koupí</a>
         </div>
+
+        <OdkazRenovace />
 
         <footer class="src">
           <h2>Zdroje</h2>
