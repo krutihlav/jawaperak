@@ -15,7 +15,6 @@
       "popis": "Zprovoznění po odstávce, seřízení, příprava na technickou. Stroj zůstává jaký je — jen zase jezdí.",
       "od": 6000,
       "do": 17000,
-      "hodiny": "5–12 h",
       "kdy": "Stroj stál, ale je kompletní a nerozebraný."
     },
     {
@@ -24,7 +23,6 @@
       "popis": "Ložiska, těsnění, výbrus, klikové ústrojí, převodovka. U třistapadesátek včetně kontroly provedení středního čela podle výrobního čísla.",
       "od": 30000,
       "do": 61000,
-      "hodiny": "16–28 h",
       "kdy": "Motor klepe, kouří, ztrácí kompresi nebo netěsní."
     },
     {
@@ -33,7 +31,6 @@
       "popis": "Renovace vybraných uzlů, ne stroj od šroubku. Typicky motor, elektro a povrchy tam, kde to je nutné — se zachováním toho, co zachovat jde.",
       "od": 48000,
       "do": 143000,
-      "hodiny": "30–70 h",
       "kdy": "Stroj má hodnotu v původnosti, ale některé uzly jsou u konce."
     },
     {
@@ -42,7 +39,6 @@
       "popis": "Stavba na klíč do posledního šroubku. Pérák 250, typ 10/11.",
       "od": 123000,
       "do": 240000,
-      "hodiny": "70–120 h",
       "kdy": "Vrak nebo stroj, u kterého už není co zachraňovat po částech."
     },
     {
@@ -51,11 +47,10 @@
       "popis": "Totéž pro Pérák 350 (typ 12/18) a Ogar. Dvouválec znamená víc práce na motoru a hůř dostupné díly.",
       "od": 139000,
       "do": 258000,
-      "hodiny": "78–130 h",
       "kdy": "Viz výše, u třistapadesátky počítejte s delší čekací dobou na díly."
     }
   ],
-  "faktText": "Cena se skládá z odpracovaných hodin (sazba 750 Kč/h) a z dílů. U Péráku jsou díly dražší položka než u pozdějších modelů — část se nedá koupit a musí se vyrobit.",
+  "faktText": "Cena se skládá z práce a z dílů. U Péráku jsou díly dražší položka než u pozdějších modelů — část se nedá koupit a musí se vyrobit.",
   "dilciLead": "Tyhle položky jsou obvykle součástí renovace, ale zadat je jde i samostatně.",
   "dilci": [
     {

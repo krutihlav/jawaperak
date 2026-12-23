@@ -288,7 +288,6 @@ collections:
               - { label: Popis, name: popis, widget: text }
               - { label: "Cena od (Kč)", name: od, widget: number, value_type: int }
               - { label: "Cena do (Kč)", name: do, widget: number, value_type: int }
-              - { label: "Odhad práce (např. 5–12 h)", name: hodiny, widget: string }
               - { label: "Kdy to dává smysl", name: kdy, widget: text }
           - { label: "Text boxu „Jak rozpětí vzniká“", name: faktText, widget: text }
           - { label: "Úvod k dílčím pracím", name: dilciLead, widget: text }
