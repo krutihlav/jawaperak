@@ -38,7 +38,7 @@ Bezpečnostní lint hlásí `stroje_verejne` jako `SECURITY DEFINER` pohled — 
 Cloudflare Workers (Worker `jawaperak`, nastavení v `wrangler.jsonc`), nasazení přes Workers Builds z GitHubu:
 
 - build: `npm run build`, deploy: `npx wrangler deploy`
-- proměnné pro build: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`
+- veřejné proměnné pro build jsou v `.env.production`
 - secrets ve Workeru: `SUPABASE_SERVICE_ROLE_KEY`, `OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`
 
 Přesměrování jsou v `public/_redirects` a `astro.config.mjs`. Hlavičky jsou v `public/_headers` (statické soubory) a `src/middleware.ts` (serverové stránky).
