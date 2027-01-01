@@ -3,4 +3,5 @@ dist/
 .astro/
 .env
 .DS_Store
-.vercel/
+.wrangler/
+.dev.vars

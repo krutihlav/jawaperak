@@ -1,5 +1,5 @@
 import { defineConfig, envField } from 'astro/config';
-import vercel from '@astrojs/vercel/serverless';
+import cloudflare from '@astrojs/cloudflare';
 import decapCmsOauth from 'astro-decap-cms-oauth';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
@@ -13,11 +13,12 @@ const SVELTIA_CMS_SRC_URL = 'https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js'
 // nepotřebuje SSR, jede čistě klientsky; totéž platí pro /admin a /oauth
 // routy, které mountuje astro-decap-cms-oauth).
 export default defineConfig({
-  // www.jawaperak.cz je skutečná produkční doména na Vercelu — apex
-  // jawaperak.cz na ni jen 308 redirectuje (ověřeno přes Vercel domény
-  // projektu), takže sitemapa a canonical URL musí ukazovat na www.
+  // www.jawaperak.cz je skutečná produkční doména — apex jawaperak.cz na ni
+  // jen přesměrovává (Redirect Rule na Cloudflare), takže sitemapa a canonical URL
+  // musí ukazovat na www.
   site: 'https://www.jawaperak.cz',
   output: 'hybrid',
+  // Varianty s lomítkem na konci a /katalog/1949 jsou v public/_redirects.
   redirects: {
   '/perak/typ-10-a-typ-11': '/perak/250/',
   '/perak/motor-12-vs-18': '/perak/350/',
@@ -25,12 +26,10 @@ export default defineConfig({
     status: 301,
     destination: '/admin',
   },
-  '/moderace/': {
-    status: 301,
-    destination: '/admin',
-  },
 },
-  adapter: vercel({ webAnalytics: { enabled: true } }),
+  // Fotky zpracovává src/utils/imageSanitizer.ts přes Cloudflare Images,
+  // optimalizaci obrázků Astra web nepoužívá.
+  adapter: cloudflare({ imageService: 'passthrough' }),
   i18n: {
     defaultLocale: 'cs',
     locales: ['cs', 'en'],
@@ -98,6 +97,12 @@ export default defineConfig({
           default: '',
         }),
         OAUTH_GITHUB_CLIENT_SECRET: envField.string({
+          context: 'server',
+          access: 'secret',
+          optional: true,
+          default: '',
+        }),
+        SUPABASE_SERVICE_ROLE_KEY: envField.string({
           context: 'server',
           access: 'secret',
           optional: true,

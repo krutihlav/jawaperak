@@ -30,9 +30,15 @@ Bezpečnostní lint hlásí `stroje_verejne` jako `SECURITY DEFINER` pohled — 
 1. `npm install`
 2. Vyplnit `.env` podle `.env.example` (anon klíč najdeš v nastavení Supabase projektu → API)
 3. `npm run dev` pro lokální náhled
-4. Pro `/registr/*` na produkci: přidat `@astrojs/vercel` adaptér a přepnout `output` v `astro.config.mjs` na `'hybrid'` — zatím je web čistě statický
+4. `npm run build && npm run preview` spustí web v místním prostředí Cloudflare. Serverové secrets pro něj patří do `.dev.vars`
 5. Zbytek stránek ze sitemapy v architektuře (`/perak/typ-11/` atd.) zatím chybí — čekají na obsah (fotoarchiv, ověřená data z tištěných pramenů, ceníky), viz sekce "Co zbývá dodat" v shrnutí
 
 ## Deployment
 
-Repozitář `jawaperak` na GitHubu (zakládá se) → import do Vercelu → doména `jawaperak.cz` se přesměruje z Webglobe na Vercel až po ověření na dočasné `*.vercel.app` adrese.
+Cloudflare Workers (Worker `jawaperak`, nastavení v `wrangler.jsonc`), nasazení přes Workers Builds z GitHubu:
+
+- build: `npm run build`, deploy: `npx wrangler deploy`
+- proměnné pro build: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`
+- secrets ve Workeru: `SUPABASE_SERVICE_ROLE_KEY`, `OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`
+
+Přesměrování jsou v `public/_redirects` a `astro.config.mjs`. Hlavičky jsou v `public/_headers` (statické soubory) a `src/middleware.ts` (serverové stránky).

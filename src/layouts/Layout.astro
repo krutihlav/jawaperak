@@ -159,7 +159,7 @@ const articleJsonLd = article
 /* Trvalá jazyková preference: blokující skript (běží před vykreslením
    stránky, aby nebliklo CS), přesměruje na EN protějšek podle cookie
    `locale` nastavené kliknutím na language switcher. Middleware na
-   Vercelu tohle spolehlivě nezvládá pro staticky předgenerované stránky
+   Cloudflare tohle spolehlivě nezvládá pro staticky předgenerované stránky
    (běží jen pro on-demand routy), proto řešeno klientsky. */
 (function () {
   var path = location.pathname;

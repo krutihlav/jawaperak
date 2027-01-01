@@ -1,17 +1,17 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { SUPABASE_SERVICE_ROLE_KEY as SERVICE_ROLE_KEY } from 'astro:env/server';
 import { sanitizeUploadedImage } from '../../utils/imageSanitizer';
 import { validateUploadedBuffer } from '../../utils/uploadValidator';
 
 // CS-PRIV-001: fotky strojů se nahrávají SEM (server), ne přímo z prohlížeče
 // do Supabase Storage — jedině tak jde před uložením spolehlivě odstranit
-// EXIF/GPS metadata (sharp běží jen v Node, ne v prohlížeči). Endpoint navíc
+// EXIF/GPS metadata (v prohlížeči by to šlo obejít). Endpoint navíc
 // službu-klíčem ověří, že cílový stroj skutečně čeká na schválení (stejné
 // pravidlo, jaké by jinak vynucovalo RLS pro anon roli), aby nešlo nahrávat
 // fotky k cizímu/neexistujícímu/už schválenému záznamu.
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
-const SERVICE_ROLE_KEY = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
 
 const MAX_VELIKOST = 8 * 1024 * 1024; // 8 MB, musí odpovídat limitu ve formuláři/bucketu
 const POVOLENE_TYPY = new Set(['image/jpeg', 'image/png', 'image/webp']);
@@ -71,7 +71,7 @@ async function overLimitFotek(
   return { ok: true };
 }
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
   if (!SERVICE_ROLE_KEY) {
     return json({ chyba: 'Server není nakonfigurovaný pro nahrávání fotek.' }, 500);
   }
@@ -118,16 +118,16 @@ export const POST: APIRoute = async ({ request }) => {
 
   // CS-UPL-003: Content-Type z formuláře je jen tvrzení prohlížeče — ověříme
   // podle skutečného obsahu souboru (magic bytes) a výslovně odmítneme SVG/
-  // HTML/skripty přejmenované na .jpg, než cokoliv dalšího (včetně sharp)
+  // HTML/skripty přejmenované na .jpg, než cokoliv dalšího (včetně Cloudflare Images)
   // soubor vůbec uvidí.
   const validace = validateUploadedBuffer(vstup);
   if (!validace.valid) {
     return json({ chyba: validace.error ?? 'Nepodporovaný formát souboru.' }, 415);
   }
 
-  let sanitizovano: Buffer;
+  let sanitizovano: Uint8Array;
   try {
-    sanitizovano = await sanitizeUploadedImage(vstup);
+    sanitizovano = await sanitizeUploadedImage(vstup, locals.runtime.env.IMAGES);
   } catch {
     return json({ chyba: 'Fotku se nepodařilo zpracovat.' }, 400);
   }

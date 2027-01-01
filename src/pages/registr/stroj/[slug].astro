@@ -2,13 +2,13 @@
 export const prerender = false;
 
 import Layout from '../../../layouts/Layout.astro';
+import { SUPABASE_SERVICE_ROLE_KEY as SERVICE_ROLE_KEY } from 'astro:env/server';
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-// Server-only, nikdy neposílat do prohlížeče. Musí být nastavený jako env
-// proměnná ve Vercelu (SUPABASE_SERVICE_ROLE_KEY) — bez ní se prostě fotky
-// nezobrazí (viz podepsatFotky níže), stránka jinak funguje normálně.
-const SERVICE_ROLE_KEY = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
+// SERVICE_ROLE_KEY je server-only, nikdy neposílat do prohlížeče. Nastavuje se
+// jako secret ve Workeru na Cloudflare — bez něj se prostě fotky nezobrazí
+// (viz podepsatFotky níže), stránka jinak funguje normálně.
 const H = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
 
 const { slug } = Astro.params;

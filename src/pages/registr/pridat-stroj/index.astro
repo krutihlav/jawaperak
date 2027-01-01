@@ -342,7 +342,7 @@ const t = locale === 'en' ? EN : CS;
   });
 
   // Fotka jde na server (/api/nahraj-fotku), ne přímo do Supabase Storage —
-  // teprve tam se z ní serverem (sharp) odstraní EXIF/GPS metadata, než se
+  // teprve tam se z ní na serveru odstraní EXIF/GPS metadata, než se
   // uloží. Server zároveň ověří, že stroj strojId skutečně čeká na schválení
   // (stejné pravidlo, které by jinak vynucovalo RLS pro anon roli).
   async function nahrajFotku(strojId, soubor, poradi) {
