@@ -8,6 +8,9 @@
     "directory": "./dist",
     "binding": "ASSETS"
   },
+  // OAUTH_GITHUB_CLIENT_ID je nastavené v administraci Cloudflare — bez tohoto
+  // by ho každé nasazení smazalo (secrets zůstávají vždy).
+  "keep_vars": true,
   // Převod a čištění fotek nahraných do registru (src/utils/imageSanitizer.ts)
   "images": { "binding": "IMAGES" },
   "observability": { "enabled": true }
